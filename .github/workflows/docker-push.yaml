@@ -1,13 +1,13 @@
 name: docker-push
 on:
   workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+  deployments: read
 jobs:
   docker_installation:
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: read
-      packages: read
-      deployments: read
+    runs-on: ubuntu-22.04    
     strategy:
       matrix:
         image-version: [ v2 , v3, v4]
@@ -23,9 +23,7 @@ jobs:
         uses: docker/setup-qemu-action@v4
       -
         name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-      
-      - run: docker pull nginx
-      - run: docker tag nginx:latest venkaiahk/confidential:${{ matrix.image-version }}
+        uses: docker/setup-buildx-action@v4     
+  
       - run: docker rmi venkaiahk/confidential:${{ matrix.image-version }}
       
