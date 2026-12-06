@@ -1,8 +1,13 @@
 name: calling_another_wrkflow
 on: 
   schedule:
-    - cron: "* * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch: 
+  workflow_run: 
+    workflows:
+      - docker-push
+    types:
+      - completed
 jobs:
   k8s_deployment:
     runs-on: ubuntu-22.04
