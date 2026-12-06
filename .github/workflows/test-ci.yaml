@@ -3,10 +3,6 @@ on:
   schedule:
     - cron: "* * * * *"
   workflow_dispatch: 
-  workflow_run: 
-    workflows: 
-      - venkaiahkuncham123-tech/project-one-dotnet/.github/workflows/cd.yaml@main
-    types: completed
 jobs:
   k8s_deployment:
     runs-on: ubuntu-22.04
