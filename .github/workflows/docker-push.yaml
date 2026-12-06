@@ -1,11 +1,16 @@
 name: docker-push
 on:
   workflow_dispatch:
+permissions: 
+  packages: write
+  deployments: write
 jobs:
   docker_installation:
     runs-on: ubuntu-22.04
     permissions:
       contents: read
+      packages: read
+      deployments: read
     strategy:
       matrix:
         image-version: [ v2 , v3, v4]
