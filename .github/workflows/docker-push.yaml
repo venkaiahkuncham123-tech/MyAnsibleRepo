@@ -27,5 +27,5 @@ jobs:
       
       - run: docker pull nginx
       - run: docker tag nginx:latest venkaiahk/confidential:${{ matrix.image-version }}
-      - run: docker push venkaiahk/confidential:${{ matrix.image-version }}
+      - run: docker rmi venkaiahk/confidential:${{ matrix.image-version }}
       
