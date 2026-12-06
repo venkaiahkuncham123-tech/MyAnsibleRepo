@@ -24,6 +24,6 @@ jobs:
         uses: docker/setup-buildx-action@v4
       
       - run: docker pull nginx
-      - run: docker tag nginx:latest venkaiahk/${{ matrix.image-version }}
-      - run: docker push venkaiahk/${{ matrix.image-version }}
+      - run: docker tag nginx:latest venkaiahk/confidential:${{ matrix.image-version }}
+      - run: docker push venkaiahk/confidential:${{ matrix.image-version }}
       
