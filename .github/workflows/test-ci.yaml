@@ -14,10 +14,8 @@ jobs:
       - name: deploying_to_k8s
         run: echo "K8S deployment"
   test_job:
-    runs-on: ubuntu-22.04
     needs: k8s_deployment
-    steps:
-      - uses: github.com/venkaiahkuncham123-tech/project-one-dotnet/.github/workflows/ci.yaml@main
+    uses: venkaiahkuncham123-tech/project-one-dotnet/.github/workflows/ci.yaml@main   
   post_deployment:
     runs-on: ubuntu-22.04
     needs: 
