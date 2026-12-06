@@ -1,9 +1,6 @@
 name: docker-push
 on:
   workflow_dispatch:
-permissions: 
-  packages: write
-  deployments: write
 jobs:
   docker_installation:
     runs-on: ubuntu-22.04
