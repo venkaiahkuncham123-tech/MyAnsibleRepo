@@ -1,0 +1,30 @@
+name: trivy_fs_scan_image
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: 
+jobs:
+  trivy_installation_scan:
+    runs-on: ubuntu-22.04
+    steps:
+      -
+        name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+      -
+        name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: docker pull image
+        run: docker pull nginx
+      - name: trivy image scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'nginx'
+          format: 'table'
+          output: 'trivy-results.json'
+      - name: upload artifact
+        uses: actions@upload-artifact@v4
+        with:
+          name: results.json
+          path: trivy-results.json
