@@ -1,0 +1,47 @@
+name: tools_installation
+on: 
+  workflow_dispatch: 
+jobs:
+  java_installation:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        java: [ '17' , '18', '21' ]
+    steps:
+      - name: java setup
+        uses: actions/setup-java@v7
+        with:
+          distribution: 'temurin'
+          java-version: {{ matrix.java }}
+      - name: java installation check
+        run: java --version        
+      - run: mvn --version
+        
+  node_js_installation:
+    runs-on: ubuntu-24.04
+    needs: 
+      - java_installation
+    steps:
+      - name: nodejs instalation
+        uses: actions/setup-node@v7
+        with:
+          node-version: 21
+      - name: node version check
+        run: node --version
+  dotnet_installation:
+    runs-on: ubuntu-slim
+    needs: 
+      - node_js_installation
+    steps:
+      - name: dotnet installation
+        uses: actions/setup-dotnet@v7
+        with:
+          dotnet-version: 21
+      - name: node js version checl
+        run: node --version
+  
+
+        
+        
+
+        
