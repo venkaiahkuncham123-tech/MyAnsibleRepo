@@ -13,7 +13,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          version: ${{ matrix.java }}
+          java-version: ${{ matrix.java }}
       - name: java version check
         run: java --version
       - name: maven version check
