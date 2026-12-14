@@ -1,8 +1,5 @@
 name: test pipeline
 on: 
-  push:
-     branches:
-       - test
   workflow_dispatch: 
 jobs:
   java_installation:
@@ -15,7 +12,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          version: {{ matrix.java }}
+          version: ${{ matrix.java }}
       - name: java version check
         run: java --version
       - name: maven version check
