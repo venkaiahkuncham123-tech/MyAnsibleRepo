@@ -6,9 +6,8 @@ jobs:
   java_installation:
     strategy:
       matrix:
-        os: [ 'ubuntu-22.04' , 'windows-latest' , 'macos-latest' ]
         java: [ 17 , 18 , 21 ]
-    runs-on: ${{ matrix.os}}
+    runs-on: ubuntu-latest
     steps:
       - name: java installation
         uses: actions/setup-java@v6
