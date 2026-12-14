@@ -1,0 +1,21 @@
+name: springboot app
+on:
+  workflow_dispatch:
+jobs:
+  
+  java_installation:
+    strategy:
+      matrix:
+        os: [ 'ubuntu-22.04' , 'windows-latest' , 'macos-latest' ]
+        java: [ 17 , 18 , 21 ]
+    runs-on: ${{ matrix.os}}
+    steps:
+      - name: java installation
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          version: ${{ matrix.java }}
+      - name: java version check
+        run: java --version
+      - name: maven version check
+        run: mvn --version
